@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyren Market — Daftar Harga Aplikasi Premium, Kebsos, Top Up & Nokos</title>
+  <style>
+    :root {
+      --bg: #eef5ff;
+      --surface: #ffffff;
+      --surface-soft: #f6f9ff;
+      --primary: #1d63ed;
+      --primary-dark: #1344ad;
+      --accent: #38bdf8;
+      --text: #0f172a;
+      --muted: #52607a;
+      --border: #dbe7fb;
+      --shadow: 0 12px 30px rgba(29, 99, 237, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #dcebff 0%, #eef5ff 260px, #f8fbff 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(29, 99, 237, 0.25);
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .wa-btn:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #164ec9 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 16px 36px rgba(22, 78, 201, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .controls {
+      margin: 18px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.96rem;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+
+    .card-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price-preview {
+      background: var(--surface-soft);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      white-space: pre-line;
+      max-height: 155px;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .detail-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mini-wa {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-list {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .modal-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">LM</span>
+        <span>Lyren Market</span>
+      </a>
+      <a class="wa-btn" href="https://wa.me/6285126155665" target="_blank" rel="noopener">
+        WhatsApp: 0851-2615-5665
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-tag">Daftar Harga Resmi • Lyren Market</span>
+        <h1>Katalog Harga Aplikasi Premium, Kebsos, Top Up &amp; Nokos</h1>
+        <p>
+          Klik kartu item mana pun untuk melihat rincian harga varian dan catatan lengkapnya. Pemesanan langsung melalui WhatsApp resmi <strong>0851-2615-5665</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-light" href="https://wa.me/6285126155665?text=Halo%20Lyren%20Market%2C%20saya%20mau%20tanya%20stok%20dan%20order." target="_blank" rel="noopener">
+            Chat &amp; Order Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input
+        id="searchInput"
+        class="search-box"
+        type="search"
+        placeholder="Cari nama produk atau paket (contoh: CapCut, Canva, Followers, FF, ML, Nokos)..."
+      />
+      <div id="categoryTabs" class="tabs"></div>
+    </section>
+
+    <section id="catalogGrid" class="grid"></section>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalCat" class="card-cat"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="closeModal" class="close-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modalPrices" class="modal-list"></div>
+      <div id="modalNote" class="modal-note"></div>
+      <div class="modal-actions">
+        <a id="modalWaBtn" class="wa-btn" href="#" target="_blank" rel="noopener">
+          Pesan via WhatsApp (0851-2615-5665)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-btn floating-wa" href="https://wa.me/6285126155665" target="_blank" rel="noopener">
+    WA Order
+  </a>
+
+  <footer>
+    <div class="container">
+      <strong>Lyren Market</strong> &bull; WhatsApp: 0851-2615-5665 &bull; Harga &amp; stok dapat berubah sewaktu-waktu, tanyakan stok sebelum order.
+    </div>
+  </footer>
+
+  <script>
+    const WA_NUMBER = "6285126155665";
+
+    const DEFAULT_NOTE = `1. harga bisa berubah sewaktu-waktu.
+2. tanyakan stok sebelum order.
+3. garansi mengikuti ketentuan seller.`;
+
+    const PRODUCTS = [
+      {
+        id: "adobe-express",
+        name: "ADOBE EXPRESS",
+        category: "Aplikasi Premium",
+        prices: "• 12 Bulan : Rp.20.000",
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "alight-motion",
+        name: "ALIGHT MOTION",
+        category: "Aplikasi Premium",
+        prices: `• 1y acc b : 500p
+• 1y acc s : Rp.4.000
+• 1y acc b vilog : Rp.2.500
+• am generator: 100p`,
+        note: `p.g; little note's
+- proses via link
+- trx no refund
+- akun s, proses no rush
+- akun b, wajib fast res max 3x log
+- akun b vilog, wjb send email fresh biar aman`
+      },
+      {
+        id: "apple-music",
+        name: "APPLE MUSIC",
+        category: "Aplikasi Premium",
+        prices: `• 1b Famplan : Rp.3.500
+• 1b Indplan : Rp.5.000
+• 1b Famphead : Rp.5.500`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "apple-tv",
+        name: "APPLE TV",
+        category: "Aplikasi Premium",
+        prices: `• 1b Privat : Rp.18.000
+• 1b Sharing : Rp.14.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "bstation",
+        name: "BSTATION",
+        category: "Aplikasi Premium",
+        prices: `• 1b Sharing : Rp.4.000
+• 3b Sharing : Rp.9.000
+• 1y Sharing : Rp.14.000
+• 1b Privat : Rp.33.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "camscanner",
+        name: "CAMSCANNER",
+        category: "Aplikasi Premium",
+        prices: `• 1b Sharing : Rp.14.000
+• 1y Sharing : Rp.20.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "canva",
+        name: "CANVA",
+        category: "Aplikasi Premium",
+        prices: `[Member]
+• 1d : free
+• 7d : 20p
+• 1b : 100p
+• 2b : 200p
+• 6b : Rp. 1.000
+• 1y : Rp. 2.000
+
+[Design]
+• 1d : 100p
+• 1b : 400p
+• 2b : 800p
+• 6b : Rp. 1.000
+• 1y : Rp. 2.000
+
+[Admin]
+• 1b : Rp. 5.000
+• 2b : Rp. 8.000 (Invt 100 memb)
+
+[Edu Lifetime]
+• Lifetime : Rp. 10.000
+• NoGar : Rp. 3.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "capcut",
+        name: "CAPCUT",
+        category: "Aplikasi Premium",
+        prices: `[Sharing]
+• 7d : Rp. 2.400
+• 1b r : Rp. 8.000
+• 1b nr : Rp. 12.000
+
+[Private]
+• 7d : Rp. 3.500
+• 1b r : Rp. 10.000
+• 1b nr : Rp. 20.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "getcontact",
+        name: "GETCONTACT",
+        category: "Aplikasi Premium",
+        prices: `• 1b Sharing : Rp.10.000
+• 1b Shar : Rp.15.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "chatgpt",
+        name: "CHAT GPT",
+        category: "Aplikasi Premium",
+        prices: `[Plan GO]
+• 1 day : Rp.4.000
+• 3 day : Rp.7.000
+• 7 day : Rp.9.000
+• 1 bulan : Rp.18.000
+
+[Plan Plus]
+• 1 day : Rp.6.000
+• 3 day : Rp.8.000
+• 7 day : Rp.12.000
+• 1 bulan : Rp.28.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "claude-ai",
+        name: "CLAUDE AI",
+        category: "Aplikasi Premium",
+        prices: `• 5u 1day: Rp. 50.000
+• 3u 1day : Rp. 70.000
+• 3u 7day : Rp.115.000
+• 7d Shar : Rp. 60.000
+• 5u 1b Shar : Rp. 140.000
+• 3u 1b Shar : Rp. 225.000
+• 1b Privat : Rp. 700.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "crunchyroll",
+        name: "CRUCHYROLL",
+        category: "Aplikasi Premium",
+        prices: `[Sharing]
+• 1 Bulan : Rp. 10.000
+• 1 Tahun : Rp. 25.000
+
+[Private]
+• 1 Bulan : Rp. 27.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "dazzcam",
+        name: "DAZZCAM",
+        category: "Aplikasi Premium",
+        prices: `• Lifetime gar 6b (ios) : Rp. 10.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "deepl",
+        name: "DEEPL",
+        category: "Aplikasi Premium",
+        prices: `• 1b Memb : Rp.10.000
+• 1b Head : Rp. 15.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "disney",
+        name: "DISNEY",
+        category: "Aplikasi Premium",
+        prices: `• 1d shar 10u: Rp. 2.000
+• 3d shar 10u: Rp. 4.000
+• 7d shar 10u: Rp. 6.000
+• 1b shar 10u: Rp. 12.000
+
+• 1d shar 6u: Rp. 2.500
+• 3d shar 6u: Rp. 4.500
+• 7d shar 6u: Rp. 8.500
+• 1b shar 6u: Rp. 14.500
+
+• 1b shar 3u: Rp. 20.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "drakor-id",
+        name: "DRAKOR ID",
+        category: "Aplikasi Premium",
+        prices: `• 1 Bulan Shar: Rp. 5.000
+• 3 Bulan : Rp. 15.000
+• 1 Tahun : Rp. 30.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "duolingo",
+        name: "DUOLINGO",
+        category: "Aplikasi Premium",
+        prices: `• Indplan 2b : Rp. 8.000
+• Head 1b : Rp. 10.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "fizzo-novel",
+        name: "FIZZO NOVEL",
+        category: "Aplikasi Premium",
+        prices: `• 1b Shar : Rp. 12.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "gagaoolala",
+        name: "GAGAOLALA",
+        category: "Aplikasi Premium",
+        prices: `• 1b Shar : Rp. 14.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "gemini-ai",
+        name: "GEMINI AI",
+        category: "Aplikasi Premium",
+        prices: `• 1b Privat : Rp. 15.000
+• 1b Invte : Rp. 8.500
+• 6b Invte : Rp. 14.000
+• 1y Invte : Rp. 24.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "gmail",
+        name: "GMAIL",
+        category: "Aplikasi Premium",
+        prices: `• Fresh : Rp. 2.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "grammarly",
+        name: "GRAMMARLY",
+        category: "Aplikasi Premium",
+        prices: `• 1b Privat : Rp. 14.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "hbo-max",
+        name: "HBO MAX",
+        category: "Aplikasi Premium",
+        prices: `• 1b shar std: Rp. 15.000
+• 1b shar ulti: Rp. 18.000
+• 1b priv std: Rp. 55.000
+• 1b priv ulti: Rp. 70.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "ibis-paint",
+        name: "IBIS PAINT",
+        category: "Aplikasi Premium",
+        prices: `• 1y shar ios: Rp. 23.000
+• 1b shar andro: Rp. 10.000
+• 1y shar andro: Rp. 18.500`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "ilovepdf",
+        name: "ILOVEPDF",
+        category: "Aplikasi Premium",
+        prices: `• 1y shar : Rp. 17.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "iqiyi",
+        name: "IQIYI",
+        category: "Aplikasi Premium",
+        prices: `[Plan Standar]
+• 1 Bulan: Rp. 6.000
+• 3 Bulan : Rp. 12.000
+• 1 Tahun : Rp. 17.000
+• Privasi : Rp. 24.000
+
+[Plan Premium]
+• 1 Bulan : Rp. 8.000
+• 3 Bulan : Rp. 14.000
+• 1 Tahun : Rp. 20.000
+• Privacy : Rp. 28.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "lightroom",
+        name: "LIGHTROOM",
+        category: "Aplikasi Premium",
+        prices: `• 1 year : 15.000 (fw)`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "loklok",
+        name: "LOKLOK",
+        category: "Aplikasi Premium",
+        prices: `• Basic shar 1 month : Rp 15.000
+• Standr shar 1 month : Rp 17.000
+• Standr priv 1 month : Rp 64.000
+• Basic priv 1 month: Rp 39.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "mango-tv",
+        name: "MANGO TV",
+        category: "Aplikasi Premium",
+        prices: `• Shar vip 1 month : Rp 8.000
+• Shar svip 1 month : Rp 13.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "meitu",
+        name: "MEITU",
+        category: "Aplikasi Premium",
+        prices: `[Sharing]
+• 7d : Rp 4.000 (Vip)
+• 7d : Rp 6.000 (Vip+)
+• 1 month : Rp 16.000
+
+[Private]
+• 7d : Rp 8.000 (Vip)
+• 7d : Rp 10.000 (Vip+)
+• 1 month : 24.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "melolo",
+        name: "MELOLO",
+        category: "Aplikasi Premium",
+        prices: `• 1 Bulan : Rp 10.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "microsoft-365",
+        name: "MICROSOFT 365",
+        category: "Aplikasi Premium",
+        prices: `• 1b Famp : Rp. 10.000
+• 1b Head : Rp. 25.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "movie-box",
+        name: "MOVIE BOX",
+        category: "Aplikasi Premium",
+        prices: `• 1b Andro : Rp. 10.000
+• 1b IOS : Rp. 16.000
+• 1y Andro : Rp. 20.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "nokos",
+        name: "NOKOS",
+        category: "Nokos",
+        prices: `[Noktel Indo]
+• Fresh surel : Rp 6.000 - 8.000
+• Non surel : Rp 7.000
+• Limper : Rp 4.000
+
+[Noktel Luar]
+• Fresh surel : Rp 8.000 - 10.000
+• Non surel : Rp 7.000 - 10.000
+• Limper noklur : Rp 4.500
+• Id old : Rp 5.000
+
+[Noktel Whatsapp]
+• Nogar oribis : Rp 5.500 - 7.500
+• Nogar avvclone : Rp 7.000 - 8.600
+
+[Nokos all app]
+• Shoppe : Rp 3.200 - 4.500
+• Gojek : Rp 4.000
+• Grab : Rp 4.000
+
+[Other nokos]
+• Nokos Wa : Rp 5.000 - 7.000
+• Nokos all app : Rp 950p - 3.000`,
+        note: DEFAULT_NOTE
+      },
+      {
+        id: "kebsos-instagram",
+        name: "PAKET KEBSOS INSTAGRAM",
+        category: "Paket Kebsos",
+        prices: `[FOLLOWERS INDONESIA]
+• 100 foll : Rp 11.000
+• 200 foll : Rp 15.000
+• 300 foll : Rp 24.000
+• 500 foll : Rp 35.000
+• 1000 foll : Rp 57.000
+• 1500 foll : Rp 88.500
+
+[FOLLOWERS MIX NO REFILL]
+• 100 foll : Rp 6.500
+• 200 foll : Rp 8.500
+• 300 foll : Rp 12.000
+• 400 foll : Rp 15.000
+• 500 foll : Rp 19.000
+• 1000 foll : Rp 29.000
+• 1500 foll : Rp 37.000
+
+[FOLLOWERS MIX REFILL]
+• 100 foll : Rp 9.000
+• 250 foll: Rp 14.000
+• 400 foll : Rp 18.000
+• 550 foll : Rp 22.000
+• 700 foll : Rp 25.000
+• 900 foll : Rp 29.000
+• 1000 foll : Rp 36.000
+• 1500 folll : Rp 47.000
+
+[LIKE VIDEO REFILL]
+• 150 like : 980p
+• 200 like : Rp 2.400
+• 300 like : Rp 3.400
+• 400 like : Rp 5.400
+• 500 like : Rp 6.400
+• 1.000 like : Rp 10.000
+• 2.000 like : Rp 15.000
+• 4.000 like : Rp 21.500
+• 5.000 like : Rp 28.000
+
+[VIEW INSTAGRAM]
+• 1.000 view : Rp 1.800
+• 5.000 view : Rp 2.800
+• 10.000 view : Rp 7.500
+• 20.000 view : Rp 11.500
+• 30.000 view : Rp 14.500
+• 40.000 view : Rp 17.500
+• 50.000 view : Rp 20.500
+
+[KOMEN INSTAGRAM]
+• 12 komen : Rp 4.000
+• 25 komen : Rp 7.000
+• 35 komen : Rp 9.500
+• 60 komen : Rp 12.500
+• 100 komen : Rp 16.000`,
+        note: "Tanyakan stok dan ketentuan refill sebelum order."
+      },
+      {
+        id: "kebsos-tiktok",
+        name: "PAKET KEBSOS TIKTOK",
+        category: "Paket Kebsos",
+        prices: `[FOLLOWERS MIX NO REFILL]
+• 100 foll : Rp 4.500
+• 200 foll : Rp 5.500
+• 450 foll : Rp 9.500
+• 650 foll : Rp 14.000
+• 800 foll : Rp 17.000
+• 900 foll : Rp 19.500
+• 1000 foll : Rp 25.000
+• 1500 foll : Rp 37.000
+
+[FOLLOWERS MIX REFILL]
+• 100 foll : Rp 6.800
+• 200 foll : Rp 8.500
+• 300 foll : Rp 12.000
+• 400 foll : Rp 14.000
+• 500 foll : Rp 19.000
+• 1000 foll : Rp 32.000
+• 1500 foll : Rp 42.000
+
+[FOLLOWERS INDO]
+• 100 foll : Rp 12.000
+• 200 foll : Rp 17.500
+• 500 foll : Rp 34.000
+• 1000 foll : Rp 64.000
+• 1500 foll : Rp 89.000
+
+[VIEW FAST]
+• 5.000 view : Rp 2.800
+• 10.000 view : Rp 4.800
+• 15.000 view : Rp 5.800
+• 20.000 view : Rp 6.800
+• 40.000 view : Rp 9.800
+• 60.000 view : Rp 12.800
+• 80.000 view : Rp 16.800
+• 100.000 view : Rp 22.800
+
+[LIKE VIDEO REFILL]
+• 150 like : Rp 800p
+• 220 like : Rp 1.000
+• 300 like : Rp 1.400
+• 400 like : Rp 1.800
+• 500 like : Rp 3.200
+• 1000 like : Rp 5.500
+• 2000 like : Rp 9.700
+• 5000 like : Rp 13.000
+• 8000 like : Rp 15.800
+• 10.000 like : Rp 16.800
+
+[SAVE/SHARE NO REFILL]
+• 200 save/share : 950p
+• 450 save/share : Rp 2.500
+• 500 save/share : Rp 3.000
+• 800 save/share : Rp 5.500
+• 1500 save/share : Rp 10.000
+
+[COMMENT TIKTOK]
+• 15 comment : Rp 1.500
+• 25 comment : Rp 4.500
+• 34 comment : Rp 8.000
+• 80 comment : Rp 10.800
+• 250 comment : Rp 15.000
+
+[PAKET HEMAT TIKTOK]
+• 2.000 like + 6.000 view + 250 save = Rp 8.000
+• 3.000 like + 6.700 view + 250 share + 500 save = Rp 10.000
+• 100 followers + 2.000 like + 10.000 view + 150 save = Rp 14.000`,
+        note: "noted : proses masuk bisa sampai 2x24 paling lambat 3 hari jika belum masuk bisa juga hari yang di tentukan ajukan reffund ke admin handle dan kmu mendapatkan 250l, dan aku ga menjamin semua permanen kemungkinan drop bbrapa aja ya."
+      },
+      {
+        id: "diamond-ff",
+        name: "DIAMOND FREE FIRE",
+        category: "Top Up Game",
+        prices: `• 5 dm : 1.500
+• 12 dm : 2.500
+• 50 dm : 8.500
+• 55 dm : 9.500
+• 70 dm : 10.500
+• 80 dm : 12.500
+• 100 dm : 16.500
+• 140 dm : 20.500
+• 150 dm : 22.500
+• 190 dm : 29.500
+• 200 dm : 30.500
+• 355 dm : 49.500
+• 420 dm : 60.500
+• 500 dm : 69.500
+• 510 dm : 70.500
+• 565 dm : 77.500
+• 635 dm : 86.500
+• 720 dm : 96.500
+• 800 dm : 107.500
+• 860 dm : 116.500
+• 930 dm : 125.500
+• 1000 dm : 144.500
+• 1075 dm : 151.500
+• 1450 dm : 191.500
+• 1180 dm : 302.000
+
+[MEMBERSHIP FF]
+• 1 minggu : 29.000
+• 1 bulan : 83.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- order diproses setelah pembayaran masuk
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses
+- kesalahan input data bukan tanggung jawab admin
+- top up tidak perlu login akun
+- harga & stok bisa berubah sewaktu-waktu`
+      },
+      {
+        id: "diamond-ml",
+        name: "DIAMOND MOBILE LEGENDS",
+        category: "Top Up Game",
+        prices: `• 5 dm : 2.800
+• 19 dm : 6.800
+• 36 dm : 12.500
+• 44 dm : 14.500
+• 50 dm : 14.500
+• 56 dm : 17.500
+• 66 dm : 20.500
+• 74 dm : 23.500
+• 85 dm : 25.500
+• 110 dm : 33.500
+• 170 dm : 47.500
+• 229 dm : 65.500
+• 278 dm : 77.500
+• 355 dm : 97.500
+• 408 dm : 112.500
+• 425 dm : 119.500
+• 518 dm : 146.500
+• 1050 dm : 292.000
+
+[WDP ML]
+• pre-order via id : 27.000
+• wdp fast id : 30.000
+• wdp brazil : 27.000
+• wdp global : 28.000
+• wdp malaysia : 36.000
+• wdp mcgg : 35.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- order diproses setelah pembayaran masuk
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses
+- kesalahan input data bukan tanggung jawab admin
+- top up tidak perlu login akun
+- harga & stok bisa berubah sewaktu-waktu`
+      },
+      {
+        id: "uc-pubg",
+        name: "UC PUBG",
+        category: "Top Up Game",
+        prices: `• 60 uc : 18.000
+• 300 + 25 uc : 80.000
+• 360 + 25 uc : 96.000
+• 600 + 60 uc : 162.000
+• 900 + 85 uc : 232.000
+• 1500 + 300 uc : 394.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "magic-chess",
+        name: "MAGIG CHEES",
+        category: "Top Up Game",
+        prices: `• 5 dm : 2.500
+• 19 dm : 6.000
+• 28 dm : 9.500
+• 44 dm : 12.500
+• 59 dm : 17.500
+• 85 dm : 23.000
+• 170 dm : 45.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "honor-of-kings",
+        name: "HONOR OF KINGS",
+        category: "Top Up Game",
+        prices: `• 16 tokns : 4.500
+• 80 tokns : 17.000
+• 240 tokns : 46.500
+• 400 tokns : 77.500
+• 560 tokns : 106.500
+• 800 + 30 tokns : 160.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "genshin-impact",
+        name: "GENSHIN IMPACT",
+        category: "Top Up Game",
+        prices: `• 60 cristal : 13.500
+• 300 + 30 cristal : 62.500
+• 980 + 110 cristal : 184.500
+• 1280 + 140 cristal : 244.000
+
+[BLESSING WELKIN PACKAGE]
+• welkin moon 1x : 63.000
+• welkin moon 2x : 122.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "wuthering-waves",
+        name: "WUTHERING WAVES",
+        category: "Top Up Game",
+        prices: `• 60 lunites : 17.600
+• 300 + 30 lunites : 78.600`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "arena-breakout",
+        name: "ARENA BREAKOUT",
+        category: "Top Up Game",
+        prices: `• 60 + 6 bonds : 16.500
+• 310 + 25 bonds : 75.600
+• 630 + 45 bonds : 150.000
+• BATTEL PAS : 60.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "call-of-duty",
+        name: "CALL OF DUTY",
+        category: "Top Up Game",
+        prices: `• 63 cp : 10.800
+• 128 cp : 21.000
+• 321 cp : 50.000
+• 645 cp : 95.000
+• 800 cp : 113.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "arena-of-valor",
+        name: "ARENA OF VALOR",
+        category: "Top Up Game",
+        prices: `• 40 vouhrs : 10.800
+• 90 vouhrs : 21.500
+• 230 vouhrs : 51.000
+• 470 vouhrs : 97.000
+• 600 vouhrs : 131.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "zepeto",
+        name: "ZEPETO",
+        category: "Top Up Game",
+        prices: `• 14z : 16.800
+• 28z : 31.000
+• 58z : 62.000
+• 4680c : 18.000
+• 9700c : 32.000
+• 25200c : 77.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      },
+      {
+        id: "gift-card-tiktok-live",
+        name: "GITF CARD TIKTOK LIVE",
+        category: "Top Up Game",
+        prices: `• 80 coin : 23.000
+• 210 coin : 54.000
+• 400 coin : 106.000`,
+        note: `INFO PENTING:
+- pastikan ID / server / data akun benar sebelum order
+- estimasi proses 1-20 menit (bisa lebih cepat / delay tergantung sistem)
+- no refund / no cancel setelah order diproses`
+      }
+    ];
+
+    const CATEGORIES = ["Semua", "Aplikasi Premium", "Paket Kebsos", "Top Up Game", "Nokos"];
+    let activeCategory = "Semua";
+    let searchQuery = "";
+
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("catalogGrid");
+    const searchEl = document.getElementById("searchInput");
+
+    const modalBackdrop = document.getElementById("detailModal");
+    const modalCat = document.getElementById("modalCat");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrices = document.getElementById("modalPrices");
+    const modalNote = document.getElementById("modalNote");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    function buildWaLink(productName) {
+      const msg = encodeURIComponent(`Halo Lyren Market, saya mau tanya stok dan order ${productName}.`);
+      return `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderTabs();
+          renderGrid();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function openModal(item) {
+      modalCat.textContent = item.category;
+      modalTitle.textContent = item.name;
+      modalPrices.textContent = item.prices;
+      modalNote.textContent = item.note;
+      modalWaBtn.href = buildWaLink(item.name);
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((item) => {
+        const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+        const matchQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.prices.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      gridEl.innerHTML = "";
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:24px;">Produk tidak ditemukan.</p>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.onclick = () => openModal(item);
+
+        const topDiv = document.createElement("div");
+        topDiv.innerHTML = `
+          <div class="card-cat">${item.category}</div>
+          <h3 class="card-title">${item.name}</h3>
+          <div class="price-preview">${item.prices}</div>
+        `;
+
+        const footDiv = document.createElement("div");
+        footDiv.className = "card-footer";
+
+        const detailBtn = document.createElement("button");
+        detailBtn.type = "button";
+        detailBtn.className = "detail-link";
+        detailBtn.textContent = "Lihat Lengkap";
+        detailBtn.onclick = (e) => {
+          e.stopPropagation();
+          openModal(item);
+        };
+
+        const waLink = document.createElement("a");
+        waLink.className = "mini-wa";
+        waLink.href = buildWaLink(item.name);
+        waLink.target = "_blank";
+        waLink.rel = "noopener";
+        waLink.textContent = "Order WA";
+        waLink.onclick = (e) => e.stopPropagation();
+
+        footDiv.appendChild(detailBtn);
+        footDiv.appendChild(waLink);
+
+        card.appendChild(topDiv);
+        card.appendChild(footDiv);
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
